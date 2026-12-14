@@ -1,0 +1,8 @@
+body { width: 240px; margin: 0; padding: 16px; font-family: system-ui, sans-serif; text-align: center; background: #fff; color: #111; }
+.modes { display: flex; gap: 6px; justify-content: center; }
+button { font: inherit; padding: 6px 12px; border: 1px solid #111; background: #fff; color: #111; border-radius: 6px; cursor: pointer; }
+button.active { background: #111; color: #fff; }
+button.primary { background: #d9480f; border-color: #d9480f; color: #fff; min-width: 90px; }
+body.break button.primary { background: #2b8a3e; border-color: #2b8a3e; }
+#time { font-size: 56px; font-variant-numeric: tabular-nums; margin: 18px 0; font-weight: 600; }
+.controls { display: flex; gap: 8px; justify-content: center; }
