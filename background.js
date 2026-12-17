@@ -69,3 +69,5 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   })();
   return true;
 });
+
+export { DURATIONS, getState, start, pause, reset, finish };
