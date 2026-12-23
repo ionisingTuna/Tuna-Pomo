@@ -1,5 +1,7 @@
 # Tuna Pomo
 
+**[Watch the 8 second promo](./promo/promo.mp4)**
+
 A simple pomodoro timer as a Chrome extension (Manifest V3).
 
 - 25 minute focus, 5 minute break
