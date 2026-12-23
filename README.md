@@ -27,3 +27,23 @@ CI runs the tests and validates `manifest.json` on every push and pull request.
 ## License
 
 MIT - see [LICENSE](LICENSE).
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["popup.html and popup.js: timer controls"] -->|"Extension messages"| B["background.js: timer service worker"]
+    B <-->|"State"| C["chrome.storage.local"]
+    B <-->|"Schedule or receive alarm"| D["Chrome Alarms"]
+    B --> E["Update badge and notify at phase change"]
+```
+
+## Local setup
+
+```mermaid
+flowchart TD
+    A["Open chrome://extensions"] --> B["Enable Developer mode"]
+    B --> C["Load unpacked: select the repo folder"]
+    C --> D["Open Tuna Pomo from the toolbar"]
+    E["Node.js for development checks"] --> F["npm test"]
+```
