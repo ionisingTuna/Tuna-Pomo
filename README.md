@@ -7,6 +7,15 @@ A simple pomodoro timer as a Chrome extension (Manifest V3).
 - Keeps running when the popup is closed; minutes left show on the toolbar badge
 - Desktop notification when a session ends, then switches to the next mode
 
+## Screenshots
+
+<p>
+  <img src="./focus-timer.png" alt="Tuna Pomo focus mode with 25 minutes ready" width="240">
+  <img src="./break-timer.png" alt="Tuna Pomo break mode with five minutes ready" width="240">
+</p>
+
+Focus and break modes, captured from the installed extension.
+
 ## Install (unpacked)
 
 1. Open `chrome://extensions`
