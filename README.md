@@ -1,5 +1,7 @@
 # Tuna Pomo
 
+https://github.com/user-attachments/assets/2b7d88bb-7ff9-4400-8178-fb1369109202
+
 **[Watch the 8 second promo](./promo/promo.mp4)**
 
 A simple pomodoro timer as a Chrome extension (Manifest V3).
