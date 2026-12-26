@@ -1,7 +1,7 @@
 {
   "name": "tuna-pomo",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A simple pomodoro timer as a Chrome extension (Manifest V3).",
   "type": "module",
   "scripts": {
