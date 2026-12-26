@@ -100,3 +100,27 @@ test("durations are the classic 25/5 pomodoro", () => {
   assert.equal(DURATIONS.focus, 25 * 60000);
   assert.equal(DURATIONS.break, 5 * 60000);
 });
+
+
+test("the fourth completed focus session schedules a 15 minute long break", async () => {
+  for (let completed = 1; completed <= 4; completed++) {
+    await finish();
+    const state = await getState();
+    assert.equal(state.mode, completed === 4 ? "long" : "break");
+    assert.equal(state.completedFocus, completed % 4);
+    if (completed === 4) {
+      assert.equal(state.remainingMs, 15 * 60000);
+      assert.match(notifications.at(-1).message, /Long break/);
+    }
+    await finish();
+    assert.equal((await getState()).mode, "focus");
+  }
+});
+
+test("mode switches and resets do not count as focus completions", async () => {
+  await reset("long");
+  await finish();
+  assert.equal((await getState()).completedFocus, 0);
+  await reset("focus");
+  assert.equal((await getState()).completedFocus, 0);
+});
