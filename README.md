@@ -6,7 +6,7 @@ https://github.com/user-attachments/assets/2b7d88bb-7ff9-4400-8178-fb1369109202
 
 A simple pomodoro timer as a Chrome extension (Manifest V3).
 
-- 25 minute focus, 5 minute break
+- 25 minute focus, 5 minute short break, and a 15 minute long break after four completed focus sessions
 - Start, pause, reset, switch mode
 - Keeps running when the popup is closed; minutes left show on the toolbar badge
 - Desktop notification when a session ends, then switches to the next mode

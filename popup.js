@@ -11,9 +11,12 @@ function render() {
   if (!state) return;
   $("time").textContent = fmt(left());
   $("toggle").textContent = state.running ? "Pause" : "Start";
-  document.body.classList.toggle("break", state.mode === "break");
-  $("m-focus").classList.toggle("active", state.mode === "focus");
-  $("m-break").classList.toggle("active", state.mode === "break");
+  document.body.classList.toggle("break", state.mode !== "focus");
+  document.querySelectorAll("[data-mode]").forEach((button) => {
+    const active = button.dataset.mode === state.mode;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
   document.title = $("time").textContent;
 }
 
@@ -23,6 +26,7 @@ $("toggle").onclick = () => send({ type: state.running ? "pause" : "start" });
 $("reset").onclick = () => send({ type: "reset" });
 document.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => send({ type: "switch", mode: b.dataset.mode })));
 
+$("version").textContent = `v${chrome.runtime.getManifest().version}`;
 send({ type: "get" });
 setInterval(async () => {
   if (!state) return;

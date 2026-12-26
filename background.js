@@ -1,11 +1,12 @@
-// State lives in chrome.storage.local: {mode, running, endsAt, remainingMs}
-const DURATIONS = { focus: 25 * 60000, break: 5 * 60000 };
-const LABELS = { focus: "Focus", break: "Break" };
+// State lives in chrome.storage.local: {mode, running, endsAt, remainingMs, completedFocus}
+const DURATIONS = { focus: 25 * 60000, break: 5 * 60000, long: 15 * 60000 };
+const LABELS = { focus: "Focus", break: "Short break", long: "Long break" };
 
 async function getState() {
-  const s = await chrome.storage.local.get(["mode", "running", "endsAt", "remainingMs"]);
-  const mode = s.mode || "focus";
-  return { mode, running: !!s.running, endsAt: s.endsAt || 0, remainingMs: s.remainingMs ?? DURATIONS[mode] };
+  const s = await chrome.storage.local.get(["mode", "running", "endsAt", "remainingMs", "completedFocus"]);
+  const mode = Object.hasOwn(DURATIONS, s.mode) ? s.mode : "focus";
+  const completedFocus = Number.isInteger(s.completedFocus) && s.completedFocus >= 0 && s.completedFocus < 4 ? s.completedFocus : 0;
+  return { mode, completedFocus, running: !!s.running, endsAt: s.endsAt || 0, remainingMs: s.remainingMs ?? DURATIONS[mode] };
 }
 
 async function setBadge(state) {
@@ -34,7 +35,7 @@ async function pause() {
 
 async function reset(mode) {
   const st = await getState();
-  const m = mode || st.mode;
+  const m = Object.hasOwn(DURATIONS, mode) ? mode : st.mode;
   await chrome.alarms.clearAll();
   await chrome.storage.local.set({ mode: m, running: false, endsAt: 0, remainingMs: DURATIONS[m] });
   await setBadge({ running: false });
@@ -42,9 +43,10 @@ async function reset(mode) {
 
 async function finish() {
   const st = await getState();
-  const next = st.mode === "focus" ? "break" : "focus";
+  const completedFocus = st.mode === "focus" ? (st.completedFocus + 1) % 4 : st.completedFocus;
+  const next = st.mode === "focus" ? (completedFocus === 0 ? "long" : "break") : "focus";
   await chrome.alarms.clearAll();
-  await chrome.storage.local.set({ mode: next, running: false, endsAt: 0, remainingMs: DURATIONS[next] });
+  await chrome.storage.local.set({ mode: next, completedFocus, running: false, endsAt: 0, remainingMs: DURATIONS[next] });
   await setBadge({ running: false });
   chrome.notifications.create({
     type: "basic",
@@ -55,7 +57,10 @@ async function finish() {
 }
 
 chrome.alarms.onAlarm.addListener(async (alarm) => {
-  if (alarm.name === "finish") await finish();
+  if (alarm.name === "finish") {
+    const state = await getState();
+    if (state.running && state.endsAt === alarm.scheduledTime) await finish();
+  }
   else if (alarm.name === "tick") await setBadge(await getState());
 });
 
